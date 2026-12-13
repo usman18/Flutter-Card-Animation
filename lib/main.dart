@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix4_transform/matrix4_transform.dart';
 
 //constants
@@ -33,7 +33,8 @@ double kActiveWidth = 300;
 
 void main() => runApp(
       MaterialApp(
-        home: ContainerExample(),
+        theme: ThemeData(useMaterial3: false),
+        home: const ContainerExample(),
       ),
     );
 
@@ -47,14 +48,16 @@ class ContainerModel {
   double rotation;      //The degree of rotation for the rotating animation/effect. It will be clockwise or anticlockwise depending which button (like/dislike) is tapped
   Offset rotationOffset; //The origin which is to be set for the rotating effect. Will vary depending upon which button is clicked
 
-  ContainerModel({this.activeState, this.opacity, this.rotation, this.rotationOffset});
+  ContainerModel({required this.activeState, required this.opacity, required this.rotation, required this.rotationOffset});
 
 }
 
 
 class ContainerExample extends StatefulWidget {
+  const ContainerExample({super.key});
+
   @override
-  _ContainerExampleState createState() => _ContainerExampleState();
+  State<ContainerExample> createState() => _ContainerExampleState();
 }
 
 class _ContainerExampleState extends State<ContainerExample> {
@@ -186,7 +189,7 @@ class _ContainerExampleState extends State<ContainerExample> {
 }
 
 
-typedef onTapped = void Function();
+typedef OnTapped = void Function();
 
 
 class AnimatingContainer extends StatelessWidget {
@@ -195,13 +198,13 @@ class AnimatingContainer extends StatelessWidget {
   final double opacity;
 
 
-  final onTapped onThumbsUp;
-  final onTapped onThumbsDown;
+  final OnTapped? onThumbsUp;
+  final OnTapped? onThumbsDown;
 
-  final Offset rotationOffset;
+  final Offset? rotationOffset;
 
 
-  const AnimatingContainer({Key key, this.active = false, this.rotation = 0, this.onThumbsUp, this.onThumbsDown, this.rotationOffset, this.opacity}) : super(key: key);
+  const AnimatingContainer({super.key, this.active = false, this.rotation = 0, this.onThumbsUp, this.onThumbsDown, this.rotationOffset, required this.opacity});
 
   @override
   Widget build(BuildContext context) {
@@ -218,11 +221,9 @@ class AnimatingContainer extends StatelessWidget {
           alignment: Alignment.center,
           //Animating the card/container with rotating effect when the like/dislike button is clicked.
           //This will only happen when the rotating attribute is set to a non - null or non - zero value
-          transform: rotation != null ?
-            Matrix4Transform().rotateDegrees(rotation,
+          transform: Matrix4Transform().rotateDegrees(rotation,
               origin: rotationOffset
-            ).matrix4 :
-            null,
+            ).matrix4,
           duration: Duration(
             milliseconds: 800,
           ),
